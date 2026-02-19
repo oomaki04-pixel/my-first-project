@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>休日プランナー</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <span class="header-icon">✈</span>
+      <h1 class="header-title">休日プランナー</h1>
+      <p class="header-sub">予算・日数・人数から最適な旅を提案します</p>
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="search-card">
+      <h2 class="search-title">旅行条件を入力</h2>
+      <div class="form-grid">
+        <div class="form-group">
+          <label class="form-label" for="budget">
+            <span class="label-icon">💰</span> 予算（合計）
+          </label>
+          <div class="input-wrapper">
+            <span class="input-prefix">¥</span>
+            <input
+              type="number"
+              id="budget"
+              class="form-input"
+              placeholder="例: 100000"
+              min="1000"
+              step="1000"
+            />
+          </div>
+          <p class="form-hint">全員分の合計金額を入力してください</p>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="days">
+            <span class="label-icon">📅</span> 日数
+          </label>
+          <div class="stepper">
+            <button class="stepper-btn" id="days-minus" type="button">−</button>
+            <input
+              type="number"
+              id="days"
+              class="stepper-input"
+              value="2"
+              min="1"
+              max="30"
+              readonly
+            />
+            <button class="stepper-btn" id="days-plus" type="button">＋</button>
+          </div>
+          <p class="form-hint">1〜30日</p>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="people">
+            <span class="label-icon">👥</span> 人数
+          </label>
+          <div class="stepper">
+            <button class="stepper-btn" id="people-minus" type="button">−</button>
+            <input
+              type="number"
+              id="people"
+              class="stepper-input"
+              value="2"
+              min="1"
+              max="20"
+              readonly
+            />
+            <button class="stepper-btn" id="people-plus" type="button">＋</button>
+          </div>
+          <p class="form-hint">1〜20人</p>
+        </div>
+      </div>
+
+      <div class="per-person-preview" id="per-person-preview">
+        <span class="preview-label">1人あたり予算：</span>
+        <span class="preview-value" id="per-person-value">−</span>
+      </div>
+
+      <button class="search-btn" id="search-btn" type="button">
+        <span>旅行プランを提案する</span>
+        <span class="btn-arrow">→</span>
+      </button>
+    </section>
+
+    <section class="results-section" id="results-section" hidden>
+      <div class="results-header">
+        <h2 class="results-title" id="results-title">おすすめプラン</h2>
+        <div class="filter-tabs">
+          <button class="tab active" data-filter="all">すべて</button>
+          <button class="tab" data-filter="domestic">国内</button>
+          <button class="tab" data-filter="international">海外</button>
+        </div>
+      </div>
+      <div class="results-grid" id="results-grid"></div>
+      <div class="no-results" id="no-results" hidden>
+        <p class="no-results-icon">🔍</p>
+        <p>条件に合うプランが見つかりませんでした。</p>
+        <p class="no-results-hint">予算を増やすか、日数を調整してみてください。</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-overlay" id="modal-overlay" hidden>
+    <div class="modal" id="modal">
+      <button class="modal-close" id="modal-close" type="button">✕</button>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
